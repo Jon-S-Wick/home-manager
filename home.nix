@@ -8,7 +8,6 @@
 {
   imports = [
     ./theming.nix
-    # ./settings.nix
 
     ./programs/thunar.nix
     ./programs/hyprland/default.nix
@@ -16,22 +15,10 @@
     ./programs/shell/default.nix
     ./programs/wofi/default.nix
     ./scripts/default.nix
-    # ./programs/nvim/default.nix
-    # ./programs/dunst/default.nix
-    # ./programs/wofi/cider.nix
-    # ./programs/waybar/default.nix
-    # ./programs/quickshell/default.nix
-    # ./programs/clipman.nix
 
     ./programs/spicetify.nix
     ./programs/opencode.nix
-    # inputs.spicetify-nix.homeManagerModules.default
-
   ];
-  # config = {
-  # Home Manager needs a bit of information about you and the paths it should
-  # manage.
-
   home.pointerCursor.enable = true;
 
   home.username = "jonwick";
