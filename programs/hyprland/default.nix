@@ -7,36 +7,27 @@
 }:
 
 let
-  border-size = config.var.theme.border-size;
-  gaps-in = config.var.theme.gaps-in;
-  gaps-out = config.var.theme.gaps-out;
-  active-opacity = config.var.theme.active-opacity;
-  inactive-opacity = config.var.theme.inactive-opacity;
-  rounding = config.var.theme.rounding;
-  blur = config.var.theme.blur;
+  theme = import ./theme.nix;
+  border-size = theme.border-size;
+  gaps-in = theme.gaps-in;
+  gaps-out = theme.gaps-out;
+  active-opacity = theme.active-opacity;
+  inactive-opacity = theme.inactive-opacity;
+  rounding = theme.rounding;
+  blur = theme.blur;
   keyboardLayout = config.var.keyboardLayout;
 in
 {
   imports = [
     ./animations.nix
     ./bindings.nix
-    # ./hyprspace.nix
     ./hypridle.nix
     ./hyprpaper.nix
-    # ./waybar.nix
     ./../waybar/default.nix
-    # ./hyprlock.nix
-    # ./hyprdynamicmonitors.nix
     ./monique.nix
-    # ./hyprpanel.nix
   ];
-  # programs.hyprpanel.enable = true;
 
   home.packages = with pkgs; [
-    # qt5.qtwayland
-    # qt6.qtwayland
-    # libsForQt5.qt5ct
-    # qt6ct
     hyprshot
     hyprpicker
     swappy
@@ -75,13 +66,6 @@ in
     # float. The overlay only overrides `package`, so the rest of the session
     # (noctalia, xdg-desktop-portal-hyprland, ...) stays on stable nixpkgs.
 
-    # exec-once = qs;
-    # exec-once = kdeconnect-indicator;
-    # exec-once = "thunderbird --headless";
-    # env = "XDG_SESSION_TYPE,wayland
-    #
-    #
-    # env = __GLX_VENDOR_LIBRARY_NAME,nvidia
     extraConfig = ''
       dofile("${config.home.homeDirectory}/.config/hypr/monitors.lua")
     '';
@@ -128,9 +112,9 @@ in
             # color = lib.mkForce "rgba(00000055)";
           };
           blur = {
-            enabled = blur;
-            size = 3;
-            passes = 1;
+            enabled = true;
+            size = 5;
+            passes = 3;
             new_optimizations = true;
             ignore_opacity = false;
           };

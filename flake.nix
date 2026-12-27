@@ -14,7 +14,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     hyprfm.url = "github:soyeb-jim285/hyprfm";
-    # torlink.url = "github:baairon/torlink";
     psysonic.url = "github:Psysonic/psysonic";
 
     home-manager.url = "github:nix-community/home-manager";
@@ -36,8 +35,6 @@
       url = "gitlab:doronbehar/nix-matlab";
     };
 
-    # hyprdynamicmonitors.url = "github:fiffeek/hyprdynamicmonitors";
-
     monique = {
       url = "github:ToRvaLDz/monique";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -56,11 +53,9 @@
   outputs =
     {
       nixpkgs,
-      # ghostty,
       spicetify-nix,
       home-manager,
       nix-matlab,
-      # nixpkgs-rstudio,
       ...
     }@inputs:
     let
@@ -75,29 +70,6 @@
 
     in
     {
-      homeManagerModules.home = home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
-        modules = [
-
-          {
-            _module.args = { inherit inputs; };
-            inherit inputs;
-          }
-          # home-manager >= a439f71 ships programs.noctalia itself, so
-          # inputs.noctalia.homeModules.default must not be imported here.
-          inputs.stylix.homeModules.stylix
-          inputs.spicetify-nix.homeManagerModules.default
-          inputs.hyprfm.${pkgs.system}.default
-          # inputs.torlink.${pkgs.system}.default
-          inputs.nixvim.packages.${pkgs.system}.nvim
-
-          inputs.psysonic.packages.${pkgs.system}.psysonic
-        ];
-        extraSpecialArgs = {
-          inherit inputs;
-          inherit pkgs;
-        };
-      };
       homeConfigurations."jonwick" = home-manager.lib.homeManagerConfiguration {
         extraSpecialArgs = { inherit inputs; };
         inherit pkgs;
@@ -112,7 +84,6 @@
           ./home.nix
           inputs.stylix.homeModules.stylix
           inputs.spicetify-nix.homeManagerModules.default
-          # inputs.hyprdynamicmonitors.homeManagerModules.default
         ];
 
         # Optionally use extraSpecialArgs

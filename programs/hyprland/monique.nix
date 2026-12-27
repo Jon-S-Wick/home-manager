@@ -1,6 +1,6 @@
 { inputs, pkgs, ... }:
 {
-  home.packages = [ inputs.monique.packages.${pkgs.system}.default ];
+  home.packages = [ inputs.monique.packages.${pkgs.stdenv.hostPlatform.system}.default ];
   # imports = [ inputs.monique.nixosModules.default ];
   # programs.monique.enable = true;
 
@@ -12,7 +12,7 @@
     };
     Service = {
       Type = "simple";
-      ExecStart = "${inputs.monique.packages.${pkgs.system}.default}/bin/moniqued";
+      ExecStart = "${inputs.monique.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/moniqued";
       Restart = "on-failure";
       RestartSec = 5;
     };

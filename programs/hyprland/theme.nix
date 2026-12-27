@@ -1,5 +1,4 @@
 {
-
   rounding = 6;
   gaps-in = 4;
   gaps-out = 6;
@@ -8,7 +7,6 @@
   blur = true;
   border-size = 1;
   animation-speed = "medium"; # "fast" | "medium" | "slow"
-  # fetch = "nerdfetch"; # "nerdfetch" | "neofetch" | "pfetch" | "none"
 
   bar = {
     position = "top"; # "top" | "bottom"

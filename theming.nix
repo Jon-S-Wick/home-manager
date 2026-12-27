@@ -9,7 +9,6 @@
     targets.hyprland.enable = true;
     targets.tmux.enable = true;
     targets.ghostty.enable = true;
-    # targets.zsh.enable = false;
 
     # Edited catppuccin
     base16Scheme = {
@@ -31,10 +30,6 @@
       base0E = "#cba6f7"; # Keywords, Storage, Selector, Markup Italic, Diff Changed
       base0F = "#f2cdcd"; # Deprecated, Opening/Closing Embedded Language Tags, e.g. <?php ?>
     };
-    # base16Scheme = "${pkgs.base16-schemes}/share/themes/gruvbox-dark-hard.yaml";
-    # base16Scheme = "${pkgs.base16-schemes}/share/themes/everforest.yaml";
-
-    # override.base0C = "90c0e4"; # make teal less intense
     cursor = {
       package = pkgs.bibata-cursors;
       name = "Bibata-Modern-Ice";
@@ -72,64 +67,8 @@
       };
     };
 
-    # targets.nixvim.transparentBackground = {
-    #   main = true;
-    #   signColumn = true;
-    # };
-    # targets.nixvim.plugin = "base16-nvim";
-    #   polarity = "dark";
-    # image = inputs.nixy-wallpapers + "/wallpapers/f.png";
     image = ./train_and_lake.png;
     targets.hyprland.hyprpaper.enable = false;
     targets.obsidian.enable = false;
   };
-
-  # targets.kitty.enable = true;
 }
-
-# "dark": {
-#     "mPrimary": "#8ba37e",
-#     "mOnPrimary": "#242120",
-#     "mSecondary": "#a69680",
-#     "mOnSecondary": "#242120",
-#     "mTertiary": "#cb9168",
-#     "mOnTertiary": "#242120",
-#     "mError": "#c6685d",
-#     "mOnError": "#242120",
-#     "mSurface": "#242120",
-#     "mOnSurface": "#e5dec9",
-#     "mSurfaceVariant": "#36312f",
-#     "mOnSurfaceVariant": "#e5dec9",
-#     "mOutline": "#665c58",
-#     "mShadow": "#000000",
-#     "mHover": "#8ba37e",
-#     "mOnHover": "#242120",
-#     "terminal": {
-#       "normal": {
-#         "black": "#242120",
-#         "red": "#c6685d",
-#         "green": "#8ba37e",
-#         "yellow": "#cb9168",
-#         "blue": "#67808a",
-#         "magenta": "#a27886",
-#         "cyan": "#769f93",
-#         "white": "#e5dec9"
-#       },
-#       "bright": {
-#         "black": "#36312f",
-#         "red": "#db8177",
-#         "green": "#9cb793",
-#         "yellow": "#e2aa82",
-#         "blue": "#809ba6",
-#         "magenta": "#bc919f",
-#         "cyan": "#92b9ad",
-#         "white": "#f4eedc"
-#       },
-#       "foreground": "#e5dec9",
-#       "background": "#242120",
-#       "selectionFg": "#e5dec9",
-#       "selectionBg": "#36312f",
-#       "cursorText": "#242120",
-#       "cursor": "#8ba37e"
-#     }
-#   },

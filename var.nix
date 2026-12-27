@@ -30,7 +30,6 @@ config.var = {
     autoUpgrade = false;
     autoGarbageCollector = false;
 
-    # Choose your theme variables here
-    theme = import ./settings.nix;
+    theme = import ./programs/hyprland/theme.nix;
   };
   }
